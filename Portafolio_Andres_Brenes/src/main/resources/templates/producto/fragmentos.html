@@ -12,7 +12,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <body>
 
         <!-- fragmento 1: botón y ventana modal para agregar (se activa en la semana 4) -->
-       <section th:fragment="agregar" class="py-3">
+       <section th:fragment="agregar" sec:authorize="hasRole('ROLE_ADMIN')" class="py-3">
             <div class="container">
                 <button type="button" class="btn btn-primary"
                         data-bs-toggle="modal" data-bs-target="#productoAgregar">
@@ -98,7 +98,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                             <th>[[#{producto.precio}]]</th>
                                             <th>[[#{producto.existencias}]]</th>
                                             <th>[[#{producto.activo}]]</th>
-                                            <th></th>
+                                            <th sec:authorize="hasRole('ROLE_ADMIN')"></th>
                                         </tr>                                           
                                     </thead>
                                     <tbody>
@@ -110,7 +110,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                                             <td>
                                                 <i th:class="${c.activo} ? 'fa-solid fa-circle-check text-success' : 'fa-solid fa-circle-xmark text-danger'"></i>
                                             </td>
-                                            <td>
+                                            <td sec:authorize="hasRole('ROLE_ADMIN')">
                                                 <div class="d-flex gap-1">
                                                     <a th:href="@{/producto/modifica/{id}(id=${c.idProducto})}"
                                                        class="btn btn-sm btn-outline-primary">

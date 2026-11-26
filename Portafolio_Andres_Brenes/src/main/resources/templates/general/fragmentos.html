@@ -11,21 +11,22 @@
 
 <!-- Fragmento 2: encabezado con menú -->
 <header th:fragment="header" class="header">
-    <nav class="navbar navbar-expand-sm navbar-dark bg-dark p-0">
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark p-0">
         <div class="container">
             <a th:href="@{/}" class="navbar-brand">[[#{aplicacion.titulo}]]</a>
             <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
                 <ul class="navbar-nav">
                     <li class="nav-item px-2"><a class="nav-link" th:href="@{/ejemplo2}">[[#{menu.autos}]]</a></li>
                     <li class="nav-item px-2"><a class="nav-link" th:href="@{/multimedia}">[[#{menu.multimedia}]]</a></li>
                     <li class="nav-item px-2"><a class="nav-link" th:href="@{/iframes}">[[#{menu.iframes}]]</a></li>
-                    <li class="nav-item px-2"><a class="nav-link" th:href="@{/categoria/listado}">[[#{menu.categorias}]]</a></li>
-                    <li class="nav-item px-2"><a class="nav-link" th:href="@{/producto/listado}">[[#{menu.productos}]]</a></li>
+                    <li class="nav-item px-2" sec:authorize="hasRole('ROLE_VENDEDOR') or hasRole('ROLE_ADMIN')"><a class="nav-link" th:href="@{/categoria/listado}">[[#{menu.categorias}]]</a></li>
+                    <li class="nav-item px-2" sec:authorize="hasRole('ROLE_VENDEDOR') or hasRole('ROLE_ADMIN')"><a class="nav-link" th:href="@{/producto/listado}">[[#{menu.productos}]]</a></li>
                     <li class="nav-item px-2"><a class="nav-link" th:href="@{/consultas/listado}">[[#{menu.consultas}]]</a></li>
                 </ul>
+
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">[[#{menu.idioma}]]</a>
@@ -35,6 +36,32 @@
                             <li><a class="dropdown-item" th:href="@{/(lang=fr)}">Français</a></li>
                             <li><a class="dropdown-item" th:href="@{/(lang=pt)}">Português</a></li>
                         </ul>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav" sec:authorize="!isAuthenticated()">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/login}">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span class="ms-1">[[#{login.login}]]</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav" sec:authorize="isAuthenticated()">
+                    <li class="nav-item my-auto">
+                        <a class="nav-link">
+                            <i class="fas fa-user"></i>
+                            <span sec:authentication="name" class="ms-1"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item my-auto">
+                        <form method="post" th:action="@{/logout}">
+                            <button class="btn nav-link" type="submit">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span class="ms-1">[[#{login.salir}]]</span>
+                            </button>
+                        </form>
                     </li>
                 </ul>
             </div>

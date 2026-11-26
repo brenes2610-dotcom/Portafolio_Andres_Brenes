@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}"/>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"/>
+        <div class="container my-5">
+            <div class="alert alert-danger text-center" role="alert">
+                <h2><i class="fas fa-ban"></i> [[#{acceso.denegado.titulo}]]</h2>
+                <p class="mb-3">[[#{acceso.denegado.mensaje}]]</p>
+                <a th:href="@{/}" class="btn btn-primary">[[#{acceso.denegado.volver}]]</a>
+            </div>
+        </div>
+        <footer th:replace="~{general/fragmentos :: footer}"/>
+    </body>
+</html>
