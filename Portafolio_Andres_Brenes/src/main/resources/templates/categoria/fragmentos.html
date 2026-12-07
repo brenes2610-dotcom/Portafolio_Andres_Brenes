@@ -12,7 +12,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <body>
 
         <!-- fragmento 1: botón y ventana modal para agregar (se activa en la semana 4) -->
-        <section th:fragment="agregar">
+        <section th:fragment="agregar" sec:authorize="hasRole('ROLE_ADMIN')" class="py-3">
             <div class="container py-3">
                 <button type="button" class="btn btn-primary"
                         data-bs-toggle="modal" data-bs-target="#agregarCategoriaModal">
@@ -95,6 +95,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         <!-- fragmentos 3 y 4: se completan en la semana 4 -->
         <section th:fragment="editar"></section>
         <section th:fragment="confirmarEliminar"></section>
+        
 
     </body>
 </html>

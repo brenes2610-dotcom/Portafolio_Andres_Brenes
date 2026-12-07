@@ -41,7 +41,8 @@ public class SecurityConfig {
 
     // Rutas solo para ADMIN
     public static final String[] ADMIN_URLS = {
-        "/producto/**", "/categoria/**"
+        "/categoria/guardar", "/categoria/modifica/**", "/categoria/eliminar",
+        "/producto/guardar", "/producto/modifica/**", "/producto/eliminar"
     };
 
     @Bean
